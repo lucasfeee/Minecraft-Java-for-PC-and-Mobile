@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Minecraft Java for PC and Mobile</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            margin: 0;
+            font-family: 'Press Start 2P', cursive;
+            overflow: hidden;
+            background-image: url('https://4kwallpapers.com/images/wallpapers/minecraft-spring-to-2560x1440-21999.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            color: white;
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 40px 20px;
+            background: rgba(0,0,0,0.4);
+            backdrop-filter: blur(6px);
+            border: 4px solid #27ae60;
+            border-radius: 12px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.8);
+            text-align: center;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #f1c40f;
+            text-shadow: 2px 2px 0 #000, 4px 4px 0 #444;
+            margin-bottom: 20px;
+        }
+
+        p.description {
+            font-size: 16px;
+            line-height: 1.8;
+            max-height: 250px;
+            overflow-y: auto;
+            margin-bottom: 20px;
+            text-shadow: 1px 1px 0 #000, 2px 2px 0 #555;
+        }
+
+        button {
+            background: linear-gradient(45deg, #e74c3c, #f39c12, #e74c3c);
+            border: 3px solid #c0392b;
+            padding: 15px 40px;
+            font-size: 16px;
+            cursor: pointer;
+            font-weight: bold;
+            box-shadow: 0 0 10px #e74c3c, 0 0 20px #f39c12;
+            letter-spacing: 1px;
+            animation: lavaGlow 2s infinite;
+            color: #fff;
+        }
+        @keyframes lavaGlow {
+            0% {filter: brightness(1);}
+            50% {filter: brightness(1.6);}
+            100% {filter: brightness(1);}
+        }
+        button:hover { transform: scale(1.05); }
+
+        .progress-container {
+            background: #555;
+            border: 3px solid #888;
+            height: 30px;
+            width: 100%;
+            margin-top: 25px;
+            overflow: hidden;
+            display: none;
+            border-radius: 5px;
+        }
+
+        .bar {
+            height: 100%;
+            width: 0%;
+            background-color: #27ae60;
+            transition: width 0.2s ease;
+        }
+
+        .percentage {
+            margin-top: 10px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 0 #000, 2px 2px 0 #555;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Minecraft Java for PC and Mobile</h1>
+    <p class="description" id="description">
+        Welcome to your Minecraft adventure! Explore infinite worlds made of blocks, build incredible structures, and survive against monsters in a sandbox environment that is only limited by your imagination. Gather resources, craft tools, mine rare ores, fight mobs, and go on exciting quests. Play with friends on multiplayer servers or enjoy single-player survival mode. Customize your character, create mods, and join a vibrant community of players around the globe. Whether you are on PC or mobile, the adventure never ends!
+    </p>
+    <button id="downloadBtn">Start Download</button>
+    <div class="progress-container" id="progressContainer">
+        <div class="bar" id="progressBar"></div>
+        <div class="percentage" id="percentageText">0%</div>
+    </div>
+</div>
+
+<script>
+const clickSound = new Audio('https://cdn.freesound.org/previews/341/341695_6247560-lq.mp3');
+const levelupSound = new Audio('https://freesound.org/data/previews/256/256113_3263906-lq.mp3');
+
+const button = document.getElementById('downloadBtn');
+const progressContainer = document.getElementById('progressContainer');
+const progressBar = document.getElementById('progressBar');
+const percentageText = document.getElementById('percentageText');
+const description = document.getElementById('description');
+
+button.addEventListener('click', () => {
+    clickSound.play();
+    button.style.display = 'none';
+    progressContainer.style.display = 'block';
+
+    let width = 0;
+    const interval = setInterval(()=>{
+        width += Math.floor(Math.random()*3)+1;
+        if(width>100) width = 100;
+        progressBar.style.width = width + '%';
+        percentageText.textContent = width + '%';
+        if(width >= 100){
+            clearInterval(interval);
+            levelupSound.play();
+            // Change description
+            description.textContent = "GOT RICKROLLED IN BIG 2026!!!!!!!";
+            // Open Rickroll in a new tab
+            setTimeout(()=>{
+                window.open("https://www.youtube.com/watch?v=dQw4w9WgXcQ","_blank");
+            }, 500); // small delay so text updates
+        }
+    },50);
+});
+</script>
+
+</body>
+</html>
